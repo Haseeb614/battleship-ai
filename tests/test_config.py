@@ -78,3 +78,12 @@ def test_default_roster_and_methods() -> None:
     assert Config(agent="SEARCH").effective_method == "astar"
     assert Config(agent="GAME", agent_method="minimax").effective_method == "minimax"
     assert Config(agent="HMM").effective_method == ""
+
+
+def test_reveal_input_formats() -> None:
+    from battleship.config import parse_probability
+
+    assert parse_probability(" 1 / 4 ") == parse_probability(".25") == 0.25
+    for invalid in ("1/0", "1/2/3", "nan", "inf", "-0.1", "3/2", ""):
+        with pytest.raises(ValueError):
+            parse_probability(invalid)
