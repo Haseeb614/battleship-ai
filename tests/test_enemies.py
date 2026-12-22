@@ -308,3 +308,16 @@ def test_expected_enemy_movement_far_from_salvo() -> None:
     assert probs[1] == pytest.approx(probs[2])  # tied (left/right) incl. exploration
     assert probs[0] > probs[1]
     assert probs[0] == pytest.approx(0.75 + 0.25 / 3)
+
+
+@pytest.mark.parametrize("enemy", ["E0", "E1", "E2"])
+def test_prediction_from_known_state(enemy: str) -> None:
+    tables = get_tables(6, True)
+    probs = action_probabilities(tables, enemy, [(0, 1, 2)])
+    for state in (0, 4 * 14 + 1, 4 * 35 + 2):
+        prior = np.zeros(tables.num_states)
+        prior[state] = 1
+        predicted = propagate_belief(prior, probs, tables)
+        targets = {reference_next_state(6, state, a) for a in range(4)}
+        assert set(np.flatnonzero(predicted)) == targets - {None}
+        assert predicted.sum() == pytest.approx(1)
