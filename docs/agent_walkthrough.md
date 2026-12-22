@@ -30,3 +30,14 @@ python -m battleship.play --agent GAME --enemy E1 --seed 3 --max-turns 4 --show-
 Try `--agent-method minimax` and then `--agent-method alphabeta`. Both evaluate the worst legal reply. Pruning can skip branches whose scores cannot change the decision.
 
 E0 **35.70 shells, 100% won** | E1 **24.30 shells, 100% won** | E2 **23.49 shells, 100% won**
+
+
+## LP - Inspect mixed strategies
+
+```bash
+python -m battleship.play --agent LP --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+The rows of the payoff matrix represent shots. Each column represents a likely placement. Change the seed to see another sample from the mixed strategy.
+
+E0 **43.59 shells, 99% won** | E1 **29.28 shells, 100% won** | E2 **26.28 shells, 100% won**
