@@ -85,3 +85,14 @@ python -m battleship.play --agent CSP --enemy E1 --seed 3 --max-turns 4 --show-s
 Pick a hit and list its orthogonal neighbours. Remove neighbours marked as misses in that salvo. The remaining pairs are candidates for the ship before its move.
 
 E0 **113.10 shells, 83% won** | E1 **125.43 shells, 73% won** | E2 **111.54 shells, 74% won**
+
+
+## LOGIC - Reason from hit and miss clauses
+
+```bash
+python -m battleship.play --agent LOGIC --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+For each miss, rule out every adjacent pair containing that cell. If all surviving pairs share a cell, occupancy of that cell follows from the observations. Try a forced reveal with `--reveal-p 1`.
+
+E0 **106.62 shells, 81% won** | E1 **116.82 shells, 76% won** | E2 **116.31 shells, 72% won**
