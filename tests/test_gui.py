@@ -498,3 +498,20 @@ def test_step_during_ship_motion_keeps_visible_pose() -> None:
         assert app._ship_frame_id is not None
     finally:
         app._on_close()
+
+
+def test_bottom_panels_reuse_items_across_turns() -> None:
+    root, app = _make_app(Config(n=16, agent="SEARCH"))
+    try:
+        root.update()
+        rows = app.log_list.winfo_children()
+        bars = app._perf_canvas.find_all()
+        ring = app.donut_canvas.find_all()
+        for _ in range(5):
+            app._step_once()
+            assert app.log_list.winfo_children() == rows
+            assert app._perf_canvas.find_all() == bars
+            assert app.donut_canvas.find_all() == ring
+            assert int(app.donut_canvas.itemcget("total", "text")) == app.match.game.shells
+    finally:
+        app._on_close()
