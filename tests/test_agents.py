@@ -622,3 +622,13 @@ def test_hmm_beats_bayes_on_small_seeded_sample() -> None:
     starts_a = [Game(base, seed=1000, game_index=i).state for i in range(games)]
     starts_b = [Game(base, seed=1000, game_index=i).state for i in range(games)]
     assert starts_a == starts_b
+
+
+def test_payoff_shift_preserves_mixed_strategy() -> None:
+    from battleship.simplex import solve_zero_sum_game
+
+    strategy, value = solve_zero_sum_game([[2, -1], [-2, 3]])
+    shifted, shifted_value = solve_zero_sum_game([[-5, -8], [-9, -4]])
+    assert strategy == pytest.approx([5 / 8, 3 / 8])
+    assert shifted == pytest.approx(strategy)
+    assert shifted_value == pytest.approx(value - 7)
