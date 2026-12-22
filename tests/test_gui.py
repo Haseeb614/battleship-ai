@@ -483,3 +483,18 @@ def test_gui_agents_view_is_distinct_from_settings_and_has_mode_help() -> None:
                                          (51, "AZ"), (52, "BA"), (702, "AAA")])
 def test_multi_letter_grid_labels(column, label) -> None:
     assert gui.grid_label(column) == label
+
+
+def test_step_during_ship_motion_keeps_visible_pose() -> None:
+    root, app = _make_app(Config(n=10, seed=12334, agent="SEARCH"))
+    try:
+        app.show_ship_var.set(True)
+        app._step_once()
+        first = app._ship_frame_id
+        visible = app.board_canvas.coords("ship")
+        app._step_once()
+        assert app.board_canvas.coords("ship") == visible
+        assert first not in root.tk.call("after", "info")
+        assert app._ship_frame_id is not None
+    finally:
+        app._on_close()
