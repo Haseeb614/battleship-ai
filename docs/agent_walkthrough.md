@@ -63,3 +63,14 @@ python -m battleship.play --agent HMM --enemy E1 --seed 3 --max-turns 4 --show-s
 Repeat the BAYES reveal exercise here. HMM propagates the posterior through possible moves. Try `--assumed-enemy E0` to see how a different movement assumption affects targeting.
 
 E0 **34.83 shells, 100% won** | E1 **25.44 shells, 100% won** | E2 **25.41 shells, 100% won**
+
+
+## QL - Compare learned targeting tactics
+
+```bash
+python -m battleship.play --agent QL --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+The policy chooses among probability ranking, contact pursuit, a checkerboard sweep and exploration. Compare the cells before and after a hit. The stored values are in [the Q table](../results/q_table.json).
+
+E0 **120.06 shells, 79% won** | E1 **122.19 shells, 67% won** | E2 **110.91 shells, 86% won**
