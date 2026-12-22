@@ -1,0 +1,21 @@
+# Compare the targeting agents
+
+Run these four-turn examples from the project root. Each uses the same seed
+and shows the ship after each turn. The first salvo lands before the ship moves.
+The last turn ends at the limit, so the ship stays in place.
+
+The numbers below come from [Experiment 1](../results/exp1_main.csv).
+Each Mode A pairing used 100 games on a 10 by 10 board with three shells per
+turn and a 60-turn limit. The first number is mean shells used, including
+180 shells for a timeout. The second is the percentage of games won.
+The short demonstrations illustrate decisions and use a different turn limit.
+
+## SEARCH - Compare A* and breadth-first sweeps
+
+```bash
+python -m battleship.play --agent SEARCH --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Repeat with `--agent-method bfs`. Compare the order of cells before and after the first contact. A* uses Manhattan distance to prioritize cells near its goal.
+
+E0 **122.07 shells, 72% won** | E1 **157.44 shells, 43% won** | E2 **164.25 shells, 29% won**
