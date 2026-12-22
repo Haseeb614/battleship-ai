@@ -161,3 +161,10 @@ def test_console_rejects_invalid_probability() -> None:
     with pytest.raises(SystemExit) as info:
         main(["--reveal-p", "2"])
     assert info.value.code == 2
+
+
+def test_console_mode_b_with_fractional_input(capsys) -> None:
+    assert main(["--mode", "B", "--max-turns", "2", "--reveal-p", "1/1",
+                 "--allow-backward", "--seed", "45"]) == 0
+    output = capsys.readouterr().out.lower()
+    assert "reveal" in output and "radar" in output
