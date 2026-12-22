@@ -19,3 +19,14 @@ python -m battleship.play --agent SEARCH --enemy E1 --seed 3 --max-turns 4 --sho
 Repeat with `--agent-method bfs`. Compare the order of cells before and after the first contact. A* uses Manhattan distance to prioritize cells near its goal.
 
 E0 **122.07 shells, 72% won** | E1 **157.44 shells, 43% won** | E2 **164.25 shells, 29% won**
+
+
+## GAME - Explore adversarial move selection
+
+```bash
+python -m battleship.play --agent GAME --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Try `--agent-method minimax` and then `--agent-method alphabeta`. Both evaluate the worst legal reply. Pruning can skip branches whose scores cannot change the decision.
+
+E0 **35.70 shells, 100% won** | E1 **24.30 shells, 100% won** | E2 **23.49 shells, 100% won**
