@@ -477,3 +477,9 @@ def test_gui_agents_view_is_distinct_from_settings_and_has_mode_help() -> None:
         assert app._current_view == "agents"
     finally:
         app._on_close()
+
+
+@pytest.mark.parametrize("column,label", [(-1, ""), (0, "A"), (25, "Z"), (26, "AA"),
+                                         (51, "AZ"), (52, "BA"), (702, "AAA")])
+def test_multi_letter_grid_labels(column, label) -> None:
+    assert gui.grid_label(column) == label
