@@ -41,3 +41,14 @@ python -m battleship.play --agent LP --enemy E1 --seed 3 --max-turns 4 --show-sh
 The rows of the payoff matrix represent shots. Each column represents a likely placement. Change the seed to see another sample from the mixed strategy.
 
 E0 **43.59 shells, 99% won** | E1 **29.28 shells, 100% won** | E2 **26.28 shells, 100% won**
+
+
+## BAYES - Trace observations without prediction
+
+```bash
+python -m battleship.play --agent BAYES --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Add `--reveal-p 1` and compare the revealed cells with the next salvo. The posterior describes the ship at the moment of impact.
+
+E0 **110.73 shells, 82% won** | E1 **119.82 shells, 77% won** | E2 **102.90 shells, 87% won**
