@@ -371,3 +371,14 @@ def test_initial_states_are_valid_and_vary() -> None:
         assert 0 <= head < 36 and 0 <= tail < 36 and head != tail
         starts.add(game.state)
     assert len(starts) > 10
+
+
+def test_observation_distinguishes_pre_and_post_move() -> None:
+    game = Game(Config(mode="B", radar_p=1.0, reveal_p=1.0, ship_hp=5))
+    before = game.state
+    outcome = game.play_turn([0, 1, 2])
+    obs = game.make_observation(outcome)
+    assert outcome.moved and before != game.state
+    assert obs.reveal == before
+    assert obs.radar == game.head
+    assert not hasattr(obs, "state_after")
