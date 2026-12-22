@@ -74,3 +74,14 @@ python -m battleship.play --agent QL --enemy E1 --seed 3 --max-turns 4 --show-sh
 The policy chooses among probability ranking, contact pursuit, a checkerboard sweep and exploration. Compare the cells before and after a hit. The stored values are in [the Q table](../results/q_table.json).
 
 E0 **120.06 shells, 79% won** | E1 **122.19 shells, 67% won** | E2 **110.91 shells, 86% won**
+
+
+## CSP - Reconstruct feasible placements
+
+```bash
+python -m battleship.play --agent CSP --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Pick a hit and list its orthogonal neighbours. Remove neighbours marked as misses in that salvo. The remaining pairs are candidates for the ship before its move.
+
+E0 **113.10 shells, 83% won** | E1 **125.43 shells, 73% won** | E2 **111.54 shells, 74% won**
