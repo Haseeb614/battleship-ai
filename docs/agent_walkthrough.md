@@ -96,3 +96,14 @@ python -m battleship.play --agent LOGIC --enemy E1 --seed 3 --max-turns 4 --show
 For each miss, rule out every adjacent pair containing that cell. If all surviving pairs share a cell, occupancy of that cell follows from the observations. Try a forced reveal with `--reveal-p 1`.
 
 E0 **106.62 shells, 81% won** | E1 **116.82 shells, 76% won** | E2 **116.31 shells, 72% won**
+
+
+## GA - Interpret evolved scoring weights
+
+```bash
+python -m battleship.play --agent GA --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Check the [stored genome](../results/ga_genome.json). Its features combine placement frequency, contact proximity and checkerboard parity. Compare the first shots with shots after a reveal.
+
+E0 **91.83 shells, 88% won** | E1 **105.60 shells, 61% won** | E2 **109.29 shells, 60% won**
