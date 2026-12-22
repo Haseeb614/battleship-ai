@@ -52,3 +52,14 @@ python -m battleship.play --agent BAYES --enemy E1 --seed 3 --max-turns 4 --show
 Add `--reveal-p 1` and compare the revealed cells with the next salvo. The posterior describes the ship at the moment of impact.
 
 E0 **110.73 shells, 82% won** | E1 **119.82 shells, 77% won** | E2 **102.90 shells, 87% won**
+
+
+## HMM - Trace the prediction step
+
+```bash
+python -m battleship.play --agent HMM --enemy E1 --seed 3 --max-turns 4 --show-ship
+```
+
+Repeat the BAYES reveal exercise here. HMM propagates the posterior through possible moves. Try `--assumed-enemy E0` to see how a different movement assumption affects targeting.
+
+E0 **34.83 shells, 100% won** | E1 **25.44 shells, 100% won** | E2 **25.41 shells, 100% won**
