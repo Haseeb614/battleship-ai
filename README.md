@@ -26,6 +26,15 @@ GUI.
 
 ---
 
+## Quick start
+
+After installing the dependencies, double-click **Play Battleship.bat** on
+Windows or run `python -m battleship.gui --agent Human`. Pick three different
+cells and press **Fire**. Use **Show previous shots** to display earlier salvos.
+For an AI demonstration, select an agent, start a new game and press **Play**.
+
+[Try all nine agents and compare their results](docs/agent_walkthrough.md).
+
 ## 1. Installation
 
 Requirements: Python 3.10+ (developed on 3.13), `numpy`, `matplotlib`,
