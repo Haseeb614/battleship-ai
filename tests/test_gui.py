@@ -515,3 +515,18 @@ def test_bottom_panels_reuse_items_across_turns() -> None:
             assert int(app.donut_canvas.itemcget("total", "text")) == app.match.game.shells
     finally:
         app._on_close()
+
+
+def test_performance_skips_nonfinite_and_unrelated_rows(tmp_path) -> None:
+    path = tmp_path / "performance.csv"
+    assert gui.load_agent_performance(path) == {}
+    path.write_text(
+        "experiment,enemy,mode,agent,mean_shells,mean_turns\n"
+        "exp1_main,E1,A,HMM,24,8\n"
+        "exp1_main,E1,A,SEARCH,nan,12\n"
+        "exp1_main,E1,A,LP,12,inf\n"
+        "exp2,E1,A,LOGIC,48,16\n",
+        encoding="utf8",
+    )
+    rows = gui.load_agent_performance(path)
+    assert [row["label"] for row in rows["E1", "A"]] == ["HMM"]
