@@ -261,3 +261,15 @@ def test_config_defaults_are_valid() -> None:
     assert abs(cfg.reveal_p - 1 / 30) < 1e-12
     assert cfg.allow_backward is False
     assert cfg.num_states == 400
+
+
+@pytest.mark.parametrize("n", [4, 10, 16])
+def test_board_neighbour_graph(n: int) -> None:
+    from battleship.geometry import neighbors_of_cell
+
+    for cell in range(n * n):
+        row, col = divmod(cell, n)
+        adjacent = neighbors_of_cell(n, cell)
+        expected = 4 - (row in (0, n - 1)) - (col in (0, n - 1))
+        assert len(set(adjacent)) == len(adjacent) == expected
+        assert all(cell in neighbors_of_cell(n, other) for other in adjacent)
